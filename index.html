@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<body>
+
+    <main class="container">
+        <header class="header">
+            <div>
+                <h1>TaskFlow</h1>
+                <p>Manage your project efficiently</p>
+            </div>
+            <div>
+
+                <button id="new-task-btn" class="primary-btn">
+                    + New Task
+                </button>
+                <button id="theme-btn" aria-label="Switch theme">
+                    🌙
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- Statistics -->
+
+        <section class="statistics">
+            <article class="stat-card">
+                <p>Total Task</p>
+                <h2 id="total-count">0</h2>
+            </article>
+            <article class="stat-card">
+                <p>In Progress</p>
+                <h2 id="progress-count">0</h2>
+            </article>
+            <article class="stat-card">
+                <p>Completed</p>
+                <h2 id="completed-count">0</h2>
+            </article>
+        </section>
+
+        <section class="progress-section">
+            <div id="progress-chart" class="progress-chart" role="progressbar" 
+                aria-label="Project completion"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="progress-value">0%</span>
+            </div>
+            <div>
+                <h2>Project Progress</h2>
+                <p>Track your completed tasks</p>
+            </div>
+        </section>
+
+        <section class="toolbar">
+
+            <input type="search" id="search-input" placeholder="Search tasks...">
+
+            <select id="priority-filter">
+                <option value="all">All Priorities</option>
+                <option value="low">Low Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
+
+        </section>
+
+        <!-- Kanban Board -->
+
+        <section class="board">
+            <section class="column" data-status="todo">
+                <h2>🔘 To Do</h2>
+                <div class="task-list"></div>
+            </section>
+
+            <section class="column" data-status="progress">
+                <h2>🟠 In Progress</h2>
+                <div class="task-list"></div>
+            </section>
+
+            <section class="column" data-status="completed">
+                <h2>🟢 Completed</h2>
+                <div class="task-list"></div>
+            </section>
+        </section>
+
+    </main>
+
+
+    <!-- Task Dialog -->
+
+    <dialog id="task-dialog">
+        <h2 id="dialog-title">Create Task</h2>
+
+        <form id="task-form">
+            <label>
+                Task name
+                <input type="text" name="title" placeholder="Enter task name" required maxlength="100" />
+            </label>
+
+            <label>
+                Description
+                <textarea name="description" placeholder="Enter description" rows="3"></textarea>
+            </label>
+            <label>
+                Priority
+                <select name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </label>
+            <label>
+                Status
+                <select name="status">
+                    <option value="todo">To Do</option>
+                    <option value="progress">Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </label>
+            <label>
+                Deadline
+                <input type="date" name="deadline" />
+            </label>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancel-btn">Cancel</button>
+                <button type="submit" id="save-btn">Save Task</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="task-menu" popover>
+        <button id="edit-task-btn">Edit Task</button>
+        <button id="delete-task-btn">Delete Task</button>
+    </div>
+
+    <!-- Task Template -->
+
+    <template id="task-template">
+        <article class="task-card animate__animated" draggable="true">
+            <div class="task-header">
+                <h3 class="task-title"></h3>
+                <button class="menu-btn" aria-label="Task actions" popovertarget="task-menu">
+                    ...
+                </button>
+            </div>
+
+            <p class="task-description"></p>
+
+            <div class="task-footer">
+                <span class="priority"></span>
+                <span class="deadline"></span>
+            </div>
+        </article>
+    </template>
+
+    <div id="toast" popover="manual" role="status"></div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
